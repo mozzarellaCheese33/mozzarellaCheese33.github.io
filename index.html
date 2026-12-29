@@ -5,93 +5,196 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mamata Bhattarai | SEO and Data Analyst in Nepal, Open to Remote</title>
 <meta name="description" content="SEO and data analyst in Butwal, Nepal. Technical SEO, keyword research, GA4, Python, SQL and Power BI. Open to remote roles.">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f6f8fc;--ink:#17204a;--soft:#4d567a;--line:#cdd4e8;--link:#2b46c4;--mark:#ffd45c}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111733;--ink:#edf0fb;--soft:#b3bbda;--line:#303a66;--link:#a9bbff;--mark:#8a6400}}
+:root{
+  color-scheme:light;
+  --paper:#fffafb;
+  --pink:#f8e3e9;
+  --pink-deep:#e9a9bb;
+  --rose:#a74e69;
+  --ink:#382630;
+  --muted:#786671;
+  --line:#efd8df;
+  --white:#fff;
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"DM Sans",system-ui,sans-serif;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 "Bricolage Grotesque",system-ui,sans-serif}
-main,header,footer{max-width:54rem;margin:auto;padding:1.5rem}
-a{color:var(--link);text-underline-offset:3px}
-a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
-nav{display:flex;flex-wrap:wrap;gap:1.25rem}
-h1{font-size:clamp(2.6rem,9vw,5rem);line-height:1;margin:3.5rem 0 1rem;letter-spacing:-.02em}
-.role{font-size:1.6rem;font-weight:700;margin:0}
-.role span{background:linear-gradient(transparent 55%,var(--mark) 55%)}
-.intro{max-width:36rem;color:var(--soft)}
-section{display:grid;grid-template-columns:11rem 1fr;gap:1.5rem;border-top:2px solid var(--line);padding:2.5rem 0}
-h2{margin:0;font-size:1.3rem}
-h3{margin:0;font-size:1.1rem}
-article{margin-bottom:1.75rem}
-article p{margin:.25rem 0}
-.meta{color:var(--soft);font-size:.95rem}
-@media (max-width:40rem){section{grid-template-columns:1fr}}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.7 var(--sans)}
+a{color:var(--rose);text-underline-offset:4px}
+a:hover{color:#783448}
+a:focus-visible{outline:3px solid var(--rose);outline-offset:4px;border-radius:3px}
+.wrap{width:min(70rem,calc(100% - 3rem));margin-inline:auto}
+.site-header{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff8fa 12%,#f9e8ed 100%);border-bottom:1px solid var(--line)}
+.topbar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:2rem;padding-block:1.2rem}
+.brand{color:var(--ink);font:700 1.15rem var(--serif);text-decoration:none;white-space:nowrap}
+nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(.8rem,2.4vw,2rem)}
+nav a{color:var(--ink);font-size:.9rem;font-weight:600;text-decoration:none}
+nav a:hover{color:var(--rose)}
+.nav-contact{border:1px solid var(--pink-deep);border-radius:999px;padding:.5rem 1rem}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(16rem,.85fr);align-items:center;gap:2rem;min-height:29rem;padding-block:4rem 5rem}
+.eyebrow{margin:0 0 .75rem;color:var(--rose);font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}
+h1{max-width:12ch;margin-bottom:.75rem;font:700 clamp(3.2rem,7vw,5.7rem)/1.04 var(--serif);letter-spacing:-.045em}
+.role{margin-bottom:1rem;color:var(--rose);font-size:clamp(1.15rem,2.4vw,1.5rem);font-weight:700}
+.intro{max-width:39rem;margin-bottom:1.5rem;color:var(--muted);font-size:1.05rem}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.3rem}
+.button{display:inline-block;border-radius:999px;background:var(--rose);padding:.75rem 1.3rem;color:var(--white);font-weight:700;text-decoration:none;transition:transform .2s,background .2s}
+.button:hover{transform:translateY(-2px);background:#873a53;color:var(--white)}
+.flower-wrap{position:relative;display:grid;place-items:center;min-height:20rem}
+.flower-wrap:before,.flower-wrap:after{position:absolute;content:"";border:1px solid rgba(167,78,105,.16);border-radius:50%}
+.flower-wrap:before{width:min(25rem,88%);aspect-ratio:1}
+.flower-wrap:after{width:min(19rem,68%);aspect-ratio:1}
+.lily{position:relative;z-index:1;width:min(22rem,84%);filter:drop-shadow(0 16px 18px rgba(134,61,83,.13))}
+.petal{fill:#fff8fa;stroke:#d98da4;stroke-width:2}
+.petal-inner{fill:#f4cbd6;opacity:.65}
+.stamen{stroke:#b66c45;stroke-width:3;stroke-linecap:round}
+.pollen{fill:#d69b50}
+.sparkle{position:absolute;color:#c97891;font-size:1.4rem}
+.sparkle.one{top:14%;right:18%}.sparkle.two{bottom:15%;left:13%;font-size:1rem}
+main{padding-block:1rem 4rem}
+section{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:2rem;padding:3.5rem 0;border-bottom:1px solid var(--line)}
+.section-label{color:var(--rose);font-size:.77rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+h2{margin:.25rem 0 0;font:700 clamp(1.7rem,3vw,2.15rem)/1.2 var(--serif)}
+.content{min-width:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+article,.skill-card{height:100%;border:1px solid var(--line);border-radius:1rem;background:var(--white);padding:1.35rem}
+article{transition:transform .2s,box-shadow .2s}
+article:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(117,57,76,.08)}
+h3{margin-bottom:.45rem;font-size:1.05rem;line-height:1.4}
+article p,.skill-card p{margin-bottom:0;color:var(--muted);font-size:.95rem}
+.meta{margin-bottom:.5rem!important;color:var(--rose)!important;font-size:.86rem!important;font-weight:600}
+.project-link{margin:1rem 0 0}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.skill-card strong{color:var(--ink)}
+.contact-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;border-radius:1rem;background:var(--pink);padding:1.5rem}
+.contact-box p{margin:0}
+footer{padding-block:1.5rem 2rem;color:var(--muted);font-size:.85rem;text-align:center}
+@media(max-width:700px){
+  .wrap{width:min(100% - 2rem,38rem)}
+  .topbar{align-items:flex-start;flex-direction:column;gap:.8rem}
+  nav{justify-content:flex-start;flex-wrap:wrap;gap:.65rem 1.1rem}
+  nav a{font-size:.84rem}
+  .nav-contact{padding:.25rem .7rem}
+  .hero{grid-template-columns:1fr;gap:.5rem;padding-block:3.5rem 2rem}
+  .flower-wrap{grid-row:1;min-height:14rem}
+  .lily{width:13rem}
+  .flower-wrap:before{width:15rem}.flower-wrap:after{width:11.5rem}
+  .hero-copy{grid-row:2}
+  h1{font-size:clamp(3rem,15vw,4.7rem)}
+  section{grid-template-columns:1fr;gap:1.2rem;padding:2.5rem 0}
+}
+@media(max-width:480px){
+  .cards,.skills{grid-template-columns:1fr}
+  .contact-box{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
 </style>
 </head>
 <body>
-<header>
-  <nav aria-label="Main">
-    <a href="#work">SEO work</a><a href="#projects">Data projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
-  </nav>
-  <h1>Mamata Bhattarai</h1>
-  <p class="role"><span>SEO and data analyst</span></p>
-  <p class="intro">I find out what is affecting search performance and recommend practical fixes. I also build data projects with Python, SQL and Power BI. Based in Butwal, Nepal (UTC+5:45) and open to remote roles.</p>
-  <p><a href="mailto:mamatabhattarai.it@gmail.com">Email me</a></p>
+<header class="site-header">
+  <div class="wrap topbar">
+    <a class="brand" href="#home">Mamata Bhattarai</a>
+    <nav aria-label="Main navigation">
+      <a href="#work">SEO work</a>
+      <a href="#projects">Data projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a class="nav-contact" href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="wrap hero" id="home">
+    <div class="hero-copy">
+      <p class="eyebrow">Hello, and welcome</p>
+      <h1>Mamata Bhattarai</h1>
+      <p class="role">SEO and data analyst</p>
+      <p class="intro">I find out what is affecting search performance and recommend practical fixes. I also build data projects with Python, SQL and Power BI. Based in Butwal, Nepal (UTC+5:45) and open to remote roles.</p>
+      <div class="hero-actions">
+        <a class="button" href="mailto:mamatabhattarai.it@gmail.com">Let’s connect</a>
+        <a href="https://github.com/mozzarellaCheese33">Explore my GitHub</a>
+      </div>
+    </div>
+    <div class="flower-wrap" aria-hidden="true">
+      <span class="sparkle one">✦</span><span class="sparkle two">✧</span>
+      <svg class="lily" viewBox="0 0 400 400" role="presentation">
+        <g>
+          <path class="petal" d="M200 225C165 183 153 112 200 48c47 64 35 135 0 177Z"/>
+          <path class="petal" d="M200 225C165 183 153 112 200 48c47 64 35 135 0 177Z" transform="rotate(60 200 225)"/>
+          <path class="petal" d="M200 225C165 183 153 112 200 48c47 64 35 135 0 177Z" transform="rotate(120 200 225)"/>
+          <path class="petal" d="M200 225C165 183 153 112 200 48c47 64 35 135 0 177Z" transform="rotate(180 200 225)"/>
+          <path class="petal" d="M200 225C165 183 153 112 200 48c47 64 35 135 0 177Z" transform="rotate(240 200 225)"/>
+          <path class="petal" d="M200 225C165 183 153 112 200 48c47 64 35 135 0 177Z" transform="rotate(300 200 225)"/>
+          <circle class="petal-inner" cx="200" cy="225" r="30"/>
+          <path class="stamen" d="M200 220 181 145M200 220 194 137M200 220 209 139M200 220 222 151"/>
+          <circle class="pollen" cx="181" cy="145" r="5"/><circle class="pollen" cx="194" cy="137" r="5"/>
+          <circle class="pollen" cx="209" cy="139" r="5"/><circle class="pollen" cx="222" cy="151" r="5"/>
+        </g>
+      </svg>
+    </div>
+  </div>
 </header>
-<main>
-<section id="work">
-  <h2>SEO work</h2>
-  <div>
-    <article><h3>Search research for three websites</h3>
-      <p>Keyword research, rank tracking, traffic analysis and competitor benchmarking for “we Pokhara”, “Kirana Pasal” and “supplement selling”.</p></article>
-    <article><h3>Site audits</h3>
-      <p>On-page, off-page and technical audits to fix crawl errors, fill content gaps and improve search visibility.</p></article>
-    <!-- Add case studies here: problem, what you did, tools, measured result (with permission). -->
-  </div>
-</section>
-<section id="projects">
-  <h2>Data projects</h2>
-  <div>
-    <article><h3>NEPSE analysis and prediction</h3>
-      <p>A stock forecasting model built with FB Prophet and shared through a Streamlit app, with candlestick charts and analysis by broker and script.</p></article>
-    <article><h3>Movie recommendation system</h3>
-      <p>Cleaned CSV data, engineered features, and built and evaluated scikit-learn models, including k-means clustering.</p></article>
-    <article><h3>Liver disease prediction</h3>
-      <p>Preprocessed clinical data, explored risk factors, and built classification models evaluated with accuracy, precision, recall and a confusion matrix.</p></article>
-    <p><a href="https://github.com/mozzarellaCheese33">See my GitHub</a></p>
-  </div>
-</section>
-<section id="experience">
-  <h2>Experience</h2>
-  <div>
-    <article><h3>Data and SEO Analyst, ORYZENs SEO</h3>
-      <p class="meta">Sep 2026 to present</p>
-      <p>Traffic, ranking, backlink and conversion analysis, site audits, and keyword and intent mapping.</p></article>
-    <article><h3>Senior Analyst, HR Operations and SEO, Brand Builder Pvt. Ltd</h3>
-      <p class="meta">Pokhara, Feb 2025 to Jul 2026</p></article>
-    <article><h3>Senior Analyst, Video Editing Operations, Fishtail InfoSolutions</h3>
-      <p class="meta">Pokhara, Jun 2024 to Dec 2024</p>
-      <p>Reviewed search data and prepared competitor, on-page and off-page reports.</p></article>
-    <article><h3>BSc (Hons) Computing, Informatics College Pokhara</h3>
-      <p class="meta">2023 to 2026</p></article>
-  </div>
-</section>
-<section>
-  <h2>Skills</h2>
-  <div>
-    <p><strong>SEO:</strong> technical, on-page and off-page SEO, keyword research, competitor analysis, Google Search Console, GA4, SEMrush, Ahrefs</p>
-    <p><strong>Data:</strong> Python (pandas, NumPy, scikit-learn), SQL, Power BI, Tableau, advanced Excel</p>
-    <p><strong>Also:</strong> HR operations, HTML, CSS</p>
-    <p><strong>Languages:</strong> Nepali (native), English and Hindi (fluent)</p>
-  </div>
-</section>
-<section id="contact">
-  <h2>Contact</h2>
-  <div>
-    <p><a href="mailto:mamatabhattarai.it@gmail.com">mamatabhattarai.it@gmail.com</a></p>
-    <p><a href="https://linkedin.com/in/mamata-bhattarai-35b953451">LinkedIn</a></p>
-  </div>
-</section>
+<main class="wrap">
+  <section id="work">
+    <div><p class="section-label">01 / What I do</p><h2>SEO work</h2></div>
+    <div class="content cards">
+      <article><h3>Search research for three websites</h3>
+        <p>Keyword research, rank tracking, traffic analysis and competitor benchmarking for “we Pokhara”, “Kirana Pasal” and “supplement selling”.</p></article>
+      <article><h3>Site audits</h3>
+        <p>On-page, off-page and technical audits to fix crawl errors, fill content gaps and improve search visibility.</p></article>
+    </div>
+  </section>
+  <section id="projects">
+    <div><p class="section-label">02 / What I build</p><h2>Data projects</h2></div>
+    <div class="content">
+      <div class="cards">
+        <article><h3>NEPSE analysis and prediction</h3>
+          <p>A stock forecasting model built with FB Prophet and shared through a Streamlit app, with candlestick charts and analysis by broker and script.</p></article>
+        <article><h3>Movie recommendation system</h3>
+          <p>Cleaned CSV data, engineered features, and built and evaluated scikit-learn models, including k-means clustering.</p></article>
+        <article><h3>Liver disease prediction</h3>
+          <p>Preprocessed clinical data, explored risk factors, and built classification models evaluated with accuracy, precision, recall and a confusion matrix.</p></article>
+      </div>
+      <p class="project-link"><a href="https://github.com/mozzarellaCheese33">See my GitHub projects →</a></p>
+    </div>
+  </section>
+  <section id="experience">
+    <div><p class="section-label">03 / My journey</p><h2>Experience</h2></div>
+    <div class="content cards">
+      <article><h3>Data and SEO Analyst, ORYZENs SEO</h3>
+        <p class="meta">Sep 2026 to present</p>
+        <p>Traffic, ranking, backlink and conversion analysis, site audits, and keyword and intent mapping.</p></article>
+      <article><h3>Senior Analyst, HR Operations and SEO, Brand Builder Pvt. Ltd</h3>
+        <p class="meta">Pokhara, Feb 2025 to Jul 2026</p></article>
+      <article><h3>Senior Analyst, Video Editing Operations, Fishtail InfoSolutions</h3>
+        <p class="meta">Pokhara, Jun 2024 to Dec 2024</p>
+        <p>Reviewed search data and prepared competitor, on-page and off-page reports.</p></article>
+      <article><h3>BSc (Hons) Computing, Informatics College Pokhara</h3>
+        <p class="meta">2023 to 2026</p></article>
+    </div>
+  </section>
+  <section id="skills">
+    <div><p class="section-label">04 / My toolkit</p><h2>Skills</h2></div>
+    <div class="content skills">
+      <div class="skill-card"><p><strong>SEO:</strong> technical, on-page and off-page SEO, keyword research, competitor analysis, Google Search Console, GA4, SEMrush, Ahrefs</p></div>
+      <div class="skill-card"><p><strong>Data:</strong> Python (pandas, NumPy, scikit-learn), SQL, Power BI, Tableau, advanced Excel</p></div>
+      <div class="skill-card"><p><strong>Also:</strong> HR operations, HTML, CSS</p></div>
+      <div class="skill-card"><p><strong>Languages:</strong> Nepali (native), English and Hindi (fluent)</p></div>
+    </div>
+  </section>
+  <section id="contact">
+    <div><p class="section-label">05 / Say hello</p><h2>Contact</h2></div>
+    <div class="content contact-box">
+      <p><a href="mailto:mamatabhattarai.it@gmail.com">mamatabhattarai.it@gmail.com</a></p>
+      <p><a href="https://linkedin.com/in/mamata-bhattarai-35b953451">Find me on LinkedIn →</a></p>
+    </div>
+  </section>
 </main>
+<footer class="wrap">Made with care in Butwal, Nepal · © Mamata Bhattarai</footer>
 </body>
 </html>
