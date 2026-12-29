@@ -72,3 +72,8 @@ footer .social a{background:var(--cream)}
 .hero{grid-template-columns:1fr;border-radius:60px 20px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Full-width 3D lily (lily.html) */
+.lily3d{display:block;width:100vw;height:85vh;height:85svh;border:0;background:#000;margin:-3rem 0 3rem calc(50% - 50vw)}
+.hero{grid-template-columns:1fr}
+body{overflow-x:clip}
