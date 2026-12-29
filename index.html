@@ -49,7 +49,9 @@ h1{max-width:12ch;margin-bottom:.75rem;font:700 clamp(3.2rem,7vw,5.7rem)/1.04 va
 .flower-wrap:before,.flower-wrap:after{position:absolute;content:"";border:1px solid rgba(167,78,105,.16);border-radius:50%}
 .flower-wrap:before{width:min(25rem,88%);aspect-ratio:1}
 .flower-wrap:after{width:min(19rem,68%);aspect-ratio:1}
+.flower-canvas{position:absolute;inset:0;z-index:1;width:100%;height:100%}
 .lily{position:relative;z-index:1;width:min(22rem,84%);filter:drop-shadow(0 16px 18px rgba(134,61,83,.13))}
+.flower-wrap.is-rendered .lily-fallback{display:none}
 .petal{fill:#fff8fa;stroke:#d98da4;stroke-width:2}
 .petal-inner{fill:#f4cbd6;opacity:.65}
 .stamen{stroke:#b66c45;stroke-width:3;stroke-linecap:round}
@@ -122,7 +124,8 @@ footer{padding-block:1.5rem 2rem;color:var(--muted);font-size:.85rem;text-align:
     </div>
     <div class="flower-wrap" aria-hidden="true">
       <span class="sparkle one">✦</span><span class="sparkle two">✧</span>
-      <svg class="lily" viewBox="0 0 400 400" role="presentation">
+      <canvas class="flower-canvas" id="lily-cloud"></canvas>
+      <svg class="lily lily-fallback" viewBox="0 0 400 400" role="presentation">
         <g>
           <path class="petal" d="M200 225C165 183 153 112 200 48c47 64 35 135 0 177Z"/>
           <path class="petal" d="M200 225C165 183 153 112 200 48c47 64 35 135 0 177Z" transform="rotate(60 200 225)"/>
@@ -196,5 +199,213 @@ footer{padding-block:1.5rem 2rem;color:var(--muted);font-size:.85rem;text-align:
   </section>
 </main>
 <footer class="wrap">Made with care in Butwal, Nepal · © Mamata Bhattarai</footer>
+<script>
+(() => {
+  const canvas = document.getElementById("lily-cloud");
+  const container = canvas && canvas.parentElement;
+  const gl = canvas && canvas.getContext("webgl", { alpha: true, antialias: true });
+  if (!canvas || !container || !gl) return;
+
+  const points = [];
+  let seed = 20261110;
+  const random = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+  const addPoint = (position, color, size) => {
+    points.push(...position, ...color, size);
+  };
+
+  for (let petal = 0; petal < 6; petal++) {
+    const angle = petal * Math.PI / 3;
+    const length = 0.88 + random() * 0.12;
+    for (let i = 0; i < 58; i++) {
+      const u = (i + random()) / 58;
+      const width = 0.37 * Math.pow(Math.sin(Math.PI * u), 0.72);
+      for (let j = 0; j < 32; j++) {
+        const v = (j / 31) * 2 - 1 + (random() - 0.5) * 0.035;
+        const side = v * width;
+        const radius = u * length;
+        const z = 0.16 + 0.17 * Math.sin(Math.PI * u) - 0.16 * u * u + 0.13 * v * v;
+        const pink = Math.min(1, Math.max(0, Math.abs(v) * 0.74 + u * 0.22));
+        const color = [
+          1,
+          0.77 - pink * 0.34 + random() * 0.035,
+          0.84 - pink * 0.22 + random() * 0.035
+        ];
+        addPoint([
+          Math.cos(angle) * radius - Math.sin(angle) * side,
+          Math.sin(angle) * radius + Math.cos(angle) * side,
+          z
+        ], color, 0.75 + random() * 0.75);
+      }
+    }
+  }
+
+  for (let i = 0; i < 1500; i++) {
+    const angle = random() * Math.PI * 2;
+    const radius = Math.sqrt(random()) * 0.17;
+    addPoint([
+      Math.cos(angle) * radius,
+      Math.sin(angle) * radius,
+      0.25 + random() * 0.09
+    ], [0.98, 0.66 + random() * 0.2, 0.27], 0.8 + random());
+  }
+
+  for (let i = 0; i < 1800; i++) {
+    const t = random();
+    const side = Math.sin(t * Math.PI) * 0.05;
+    addPoint([
+      Math.sin(t * Math.PI * 1.1) * 0.035 + (random() - 0.5) * side,
+      -0.05 - t * 1.12,
+      -0.08 + random() * 0.045
+    ], [0.28 + random() * 0.08, 0.48 + random() * 0.12, 0.28], 0.65 + random() * 0.45);
+  }
+
+  for (const leaf of [-1, 1]) {
+    for (let i = 0; i < 1800; i++) {
+      const u = random();
+      const v = random() * 2 - 1;
+      const width = 0.22 * Math.sin(Math.PI * u);
+      addPoint([
+        leaf * (0.04 + u * 0.72) + v * width * 0.45,
+        -0.56 + u * 0.48 + v * width,
+        -0.14 + Math.sin(u * Math.PI) * 0.12 + random() * 0.025
+      ], [0.29 + random() * 0.08, 0.48 + random() * 0.14, 0.27 + random() * 0.05], 0.65 + random() * 0.55);
+    }
+  }
+
+  const vertexSource = `
+    attribute vec3 aPosition;
+    attribute vec3 aColor;
+    attribute float aSize;
+    uniform float uTime;
+    uniform float uAspect;
+    uniform float uPixelRatio;
+    uniform float uMotion;
+    varying vec3 vColor;
+    varying float vAlpha;
+    void main() {
+      vec3 p = aPosition;
+      p.x += sin(uTime * 0.55 + p.y * 1.4) * 0.025 * uMotion;
+      p.y += cos(uTime * 0.38 + p.x * 1.2) * 0.012 * uMotion;
+      float rotation = sin(uTime * 0.2) * 0.035 * uMotion;
+      float x = p.x * cos(rotation) - p.z * sin(rotation);
+      float z = p.x * sin(rotation) + p.z * cos(rotation);
+      gl_Position = vec4(x * 0.72 / uAspect, p.y * 0.72 - 0.02, z * 0.08, 1.0);
+      gl_PointSize = aSize * uPixelRatio * (1.0 + z * 0.12);
+      vColor = aColor;
+      vAlpha = 0.82 + 0.18 * sin(uTime * 1.7 + aPosition.y * 7.0);
+    }
+  `;
+  const fragmentSource = `
+    precision mediump float;
+    varying vec3 vColor;
+    varying float vAlpha;
+    void main() {
+      vec2 point = gl_PointCoord - 0.5;
+      float edge = 1.0 - smoothstep(0.25, 0.5, dot(point, point));
+      if (edge < 0.02) discard;
+      gl_FragColor = vec4(vColor, edge * vAlpha);
+    }
+  `;
+  const compile = (type, source) => {
+    const shader = gl.createShader(type);
+    if (!shader) throw new Error("Could not create lily illustration shader.");
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      const error = gl.getShaderInfoLog(shader);
+      gl.deleteShader(shader);
+      throw new Error(error || "Could not compile lily illustration shader.");
+    }
+    return shader;
+  };
+
+  try {
+    const program = gl.createProgram();
+    if (!program) throw new Error("Could not create lily illustration program.");
+    const vertexShader = compile(gl.VERTEX_SHADER, vertexSource);
+    const fragmentShader = compile(gl.FRAGMENT_SHADER, fragmentSource);
+    gl.attachShader(program, vertexShader);
+    gl.attachShader(program, fragmentShader);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      throw new Error(gl.getProgramInfoLog(program) || "Could not link lily illustration program.");
+    }
+    gl.deleteShader(vertexShader);
+    gl.deleteShader(fragmentShader);
+    gl.useProgram(program);
+
+    const buffer = gl.createBuffer();
+    if (!buffer) throw new Error("Could not create lily illustration buffer.");
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(points), gl.STATIC_DRAW);
+    const stride = 7 * Float32Array.BYTES_PER_ELEMENT;
+    const position = gl.getAttribLocation(program, "aPosition");
+    const color = gl.getAttribLocation(program, "aColor");
+    const size = gl.getAttribLocation(program, "aSize");
+    gl.enableVertexAttribArray(position);
+    gl.vertexAttribPointer(position, 3, gl.FLOAT, false, stride, 0);
+    gl.enableVertexAttribArray(color);
+    gl.vertexAttribPointer(color, 3, gl.FLOAT, false, stride, 3 * Float32Array.BYTES_PER_ELEMENT);
+    gl.enableVertexAttribArray(size);
+    gl.vertexAttribPointer(size, 1, gl.FLOAT, false, stride, 6 * Float32Array.BYTES_PER_ELEMENT);
+
+    const timeLocation = gl.getUniformLocation(program, "uTime");
+    const aspectLocation = gl.getUniformLocation(program, "uAspect");
+    const pixelRatioLocation = gl.getUniformLocation(program, "uPixelRatio");
+    const motionLocation = gl.getUniformLocation(program, "uMotion");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let startTime = performance.now();
+
+    const render = now => {
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+      const width = Math.max(1, Math.round(container.clientWidth * pixelRatio));
+      const height = Math.max(1, Math.round(container.clientHeight * pixelRatio));
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
+      gl.viewport(0, 0, width, height);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.uniform1f(timeLocation, reducedMotion.matches ? 0 : (now - startTime) / 1000);
+      gl.uniform1f(aspectLocation, width / height);
+      gl.uniform1f(pixelRatioLocation, pixelRatio);
+      gl.uniform1f(motionLocation, reducedMotion.matches ? 0 : 1);
+      gl.drawArrays(gl.POINTS, 0, points.length / 7);
+      if (!reducedMotion.matches) frame = requestAnimationFrame(render);
+    };
+
+    const observer = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting && !frame) {
+        startTime = performance.now();
+        frame = requestAnimationFrame(render);
+      } else if (!entries[0].isIntersecting && frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    });
+    observer.observe(container);
+    reducedMotion.addEventListener("change", () => {
+      if (reducedMotion.matches && frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        render(performance.now());
+      } else if (!reducedMotion.matches && !frame) {
+        frame = requestAnimationFrame(render);
+      }
+    });
+    if ("ResizeObserver" in window) new ResizeObserver(() => render(performance.now())).observe(container);
+    container.classList.add("is-rendered");
+  } catch (error) {
+    console.error("The animated lily illustration could not be initialized.", error);
+  }
+})();
+</script>
 </body>
 </html>
